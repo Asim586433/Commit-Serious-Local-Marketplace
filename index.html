@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <title>Commit — Serious Local Marketplace</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #EFF3F6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    /* App Container */
+    .app-container {
+      max-width: 400px;
+      width: 100%;
+      height: 780px;
+      background: white;
+      border-radius: 36px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* Scrollable Screens */
+    .screen {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 20px 12px 20px;
+      display: none;
+      flex-direction: column;
+      gap: 18px;
+      background: white;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    /* Typography */
+    h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.5px; }
+    h2 { font-size: 22px; font-weight: 700; }
+    h3 { font-size: 18px; font-weight: 600; }
+    .text-muted { color: #6C7A91; font-size: 13px; }
+
+    /* UI Components */
+    .card {
+      background: white;
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+      border: 1px solid #E9EDF2;
+      transition: all 0.2s;
+    }
+
+    .btn {
+      background: #1C3B3A;
+      color: white;
+      border: none;
+      padding: 14px 20px;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.2s;
+      width: 100%;
+    }
+
+    .btn-primary { background: #1C3B3A; }
+    .btn-warning { background: #FFA41F; color: #1E1E2A; }
+    .btn-outline { background: transparent; border: 1.5px solid #1C3B3A; color: #1C3B3A; }
+    .btn-danger { background: #E05A5A; }
+
+    .flex-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .item-grid {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+    .item-icon {
+      width: 64px;
+      height: 64px;
+      background: #F2F4F8;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+    }
+    .price-tag {
+      font-weight: 800;
+      font-size: 20px;
+      color: #1C3B3A;
+    }
+    .badge {
+      background: #F0F2F5;
+      padding: 4px 12px;
+      border-radius: 40px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .timer-box {
+      background: #FFF3E0;
+      border-radius: 28px;
+      padding: 14px;
+      text-align: center;
+      font-family: monospace;
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+    .rating-star {
+      color: #FFA41F;
+      font-weight: 600;
+    }
+    .strike-alert {
+      background: #FEF5F2;
+      border-left: 4px solid #E05A5A;
+      padding: 14px;
+      border-radius: 18px;
+    }
+    .bottom-nav {
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 20px 18px;
+      border-top: 1px solid #EDF2F7;
+      background: white;
+    }
+    .nav-icon {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 500;
+      color: #8E9AAD;
+      cursor: pointer;
+    }
+    .nav-icon.active { color: #1C3B3A; font-weight: 700; }
+    input, textarea {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #E2E8F0;
+      border-radius: 24px;
+      font-size: 16px;
+      background: #FAFCFE;
+    }
+    hr { margin: 12px 0; border-color: #EDF2F7; }
+  </style>
+</head>
+<body>
+<div class="app-container">
+  <!-- SPLASH -->
+  <div id="splashScreen" class="screen active" style="justify-content: center; align-items: center; text-align: center;">
+    <div style="font-size: 58px;">🤝⚡</div>
+    <h1 style="margin-top: 12px;">Commit</h1>
+    <p style="color: #5A6E85; margin: 8px 0 24px;">No ghosting · Deposit commitment</p>
+    <button class="btn" id="startOnboardingBtn">Start</button>
+  </div>
+
+  <!-- ONBOARDING -->
+  <div id="onboardingScreen" class="screen">
+    <div class="card" style="text-align: center;"><div style="font-size: 44px;">🚫💬</div><h3>Stop endless messaging</h3><p class="text-muted">Serious buyers only — offer & deposit system</p></div>
+    <div class="card" style="text-align: center;"><div style="font-size: 44px;">💰🔒</div><h3>Pay small deposit</h3><p class="text-muted">Locks the item, shows you're serious</p></div>
+    <div class="card" style="text-align: center;"><div style="font-size: 44px;">🤝✅</div><h3>Meet & complete</h3><p class="text-muted">Deposit refunded or applied to sale</p></div>
+    <button class="btn" id="onboardingToAuthBtn">Sign up / Log in</button>
+  </div>
+
+  <!-- AUTH (demo mode) -->
+  <div id="authScreen" class="screen">
+    <h2>Welcome</h2>
+    <input type="text" id="demoNameInput" placeholder="Name" value="Alex">
+    <input type="email" placeholder="Email" value="alex@example.com" style="margin-top: 8px;">
+    <div class="flex-row" style="margin-top: 16px;">
+      <button class="btn" id="loginAsBuyerBtn">Continue as Buyer</button>
+      <button class="btn btn-outline" id="loginAsSellerBtn">Continue as Seller</button>
+    </div>
+    <p class="text-muted" style="text-align: center; margin-top: 20px;">⚡ Demo: instant login</p>
+  </div>
+
+  <!-- HOME / BROWSE -->
+  <div id="homeScreen" class="screen">
+    <div class="flex-row" style="justify-content: space-between;"><h2>Discover</h2><span class="badge">📍 Near you</span></div>
+    <div class="card" data-item="iphone" style="cursor: pointer;" id="itemCardIphone">
+      <div class="item-grid"><div class="item-icon">📱</div><div><strong>iPhone 13 Used</strong><br><span class="text-muted">128GB, 89% battery</span><div class="price-tag">$500</div></div></div>
+    </div>
+    <div class="card" data-item="speaker"><div class="item-grid"><div class="item-icon">🔊</div><div><strong>HomePod Mini</strong><br><span class="text-muted">Space gray</span><div class="price-tag">$75</div></div></div></div>
+    <div class="card" data-item="bike"><div class="item-grid"><div class="item-icon">🚲</div><div><strong>City Bike</strong><br><span class="text-muted">Good condition</span><div class="price-tag">$220</div></div></div></div>
+    <!-- bottom nav will be injected -->
+  </div>
+
+  <!-- ITEM DETAIL -->
+  <div id="itemDetailScreen" class="screen">
+    <div class="flex-row" style="justify-content: space-between;"><h2>iPhone 13 Used</h2><span class="badge">⭐ 4.9 (32 sales)</span></div>
+    <div class="card" style="background: #F5F7FB; text-align: center; padding: 32px;">📱📱📱</div>
+    <div><span class="price-tag">$500</span> <span class="badge">Deposit: $25 if accepted</span></div>
+    <p>Excellent condition, original box, charger included. Seller rating 4.9. Located 1.2 miles away.</p>
+    <button class="btn" id="detailMakeOfferBtn">Make an offer</button>
+    <button class="btn btn-outline" id="detailBackHomeBtn">← Back</button>
+  </div>
+
+  <!-- MAKE OFFER -->
+  <div id="makeOfferScreen" class="screen">
+    <h3>💰 Your offer</h3>
+    <div class="card"><strong>iPhone 13 Used</strong><br>Listing: $500<br><br><label>Offer amount ($)</label><input type="number" id="offerAmountInput" value="450" step="5"><div class="text-muted" style="margin-top: 8px;">Deposit if accepted: <strong id="depositPreview">$25</strong> (5%)</div><button class="btn" id="submitOfferFinalBtn" style="margin-top: 20px;">Send offer</button></div>
+  </div>
+
+  <!-- OFFER SENT -->
+  <div id="offerSentScreen" class="screen" style="text-align: center;">
+    <div style="font-size: 56px;">📨</div>
+    <h3>Offer sent to seller</h3>
+    <p>Seller will accept or decline. You'll be notified.</p>
+    <button class="btn btn-outline" id="sentBackHomeBtn">Browse more</button>
+  </div>
+
+  <!-- SELLER ACCEPT SCREEN (triggered after seller login) -->
+  <div id="sellerAcceptScreen" class="screen">
+    <div class="card"><h3>🔔 New offer received</h3><div><strong>iPhone 13 Used</strong></div><div>💰 Offer: <strong id="sellerOfferAmount">$450</strong></div><div>💵 Deposit to secure: <strong id="sellerDepositAmount">$25</strong></div><div class="text-muted">Buyer identity hidden until deposit paid</div><div class="flex-row" style="margin-top: 16px;"><button class="btn" id="acceptOfferAsSellerBtn">✅ Accept & lock item</button><button class="btn btn-outline" id="declineOfferSellerBtn">Decline</button></div></div>
+  </div>
+
+  <!-- DEPOSIT PAYMENT + TIMER -->
+  <div id="depositPaymentScreen" class="screen">
+    <h3>⏳ Reserve your item</h3>
+    <div class="timer-box" id="timerDisplay">60:00</div>
+    <div class="card"><div><strong>iPhone 13 Used</strong></div><div>Offer: $450</div><div>Deposit required: <strong>$25</strong></div><div>Remaining at meetup: $425</div><hr><div class="text-muted">🔒 Item will be locked after deposit</div><button class="btn btn-warning" id="confirmDepositBtn" style="margin-top: 16px;">💳 Pay $25 deposit</button></div>
+  </div>
+
+  <!-- ITEM RESERVED + REVEAL CONTACT -->
+  <div id="reservedRevealScreen" class="screen">
+    <div class="card" style="background: #E0F0E5; text-align: center;"><span style="font-size: 40px;">🔒✅</span><h3>Item reserved for you!</h3><p>Deposit secured — seller contact revealed</p></div>
+    <div class="card"><strong>👤 Seller: John M.</strong> <span class="rating-star">⭐ 4.9</span><br>📞 +1 (555) 238-7654<br>📍 Suggested meet: City Center Mall<br>📅 Saturday 2:00 PM<br><button class="btn" id="goToChatReservedBtn">💬 Arrange meetup</button></div>
+  </div>
+
+  <!-- CHAT / MEETUP ARRANGEMENT -->
+  <div id="chatScreen" class="screen">
+    <div class="flex-row" style="justify-content: space-between;"><h3>💬 John</h3><span class="badge">online</span></div>
+    <div class="card" style="background: #F6F8FC;">🗓️ <strong>Meetup suggestion:</strong> City Center Mall, Saturday 2PM</div>
+    <div class="card"><div>🤝 <strong>You:</strong> Sounds good, see you Saturday!</div><div style="margin-top: 8px;">🧑‍💼 <strong>John:</strong> Perfect, I'll bring the iPhone 13.</div></div>
+    <input type="text" placeholder="Type a message..." id="chatMessageInput" value="Confirmed, I'm on my way!">
+    <button class="btn" id="confirmMeetupChatBtn">✅ Confirm meetup (both agree)</button>
+  </div>
+
+  <!-- MEETUP CONFIRMATION (after meetup) -->
+  <div id="meetupConfirmScreen" class="screen">
+    <h3>📋 Meetup outcome</h3>
+    <div class="card"><strong>📍 City Center Mall · Saturday 2PM</strong><br>Did the transaction go smoothly?<div class="flex-row" style="margin-top: 20px;"><button class="btn" id="successMeetupBtn">✅ Success, deposit released</button><button class="btn btn-outline" id="reportNoShowBtn">🚫 No-show / issue</button></div></div>
+  </div>
+
+  <!-- RATE USER -->
+  <div id="rateUserScreen" class="screen">
+    <div class="card" style="text-align: center;"><h3>Rate John</h3><div style="font-size: 42px; margin: 8px 0;">⭐️⭐️⭐️⭐️⭐️</div><button class="btn" id="submitRatingFinalBtn">Submit 5 stars & complete</button></div>
+  </div>
+
+  <!-- STRIKE / PENALTY SCREEN -->
+  <div id="strikeScreen" class="screen">
+    <div class="strike-alert"><span style="font-weight: 800;">⚠️ Warning: No-show reported</span><p>1 strike added. 3 strikes = account suspension. Deposits may be forfeited.</p><button class="btn btn-outline" id="strikeGotItBtn">Understood</button></div>
+  </div>
+
+  <!-- PROFILE -->
+  <div id="profileScreen" class="screen">
+    <h2>👤 Profile</h2>
+    <div class="card"><strong>Alex R.</strong> <span class="rating-star">⭐ 4.8</span><br>Member since Feb 2025<br>✅ 4 successful commitments<br>⚠️ 0 strikes<br><button class="btn btn-outline" id="logoutProfileBtn" style="margin-top: 12px;">Log out</button></div>
+  </div>
+
+  <!-- MY ORDERS / SALES -->
+  <div id="ordersScreen" class="screen">
+    <h2>📦 My orders</h2>
+    <div class="card"><strong>Active deposit</strong><br>iPhone 13 · $25 deposit paid<br>Status: Meetup scheduled</div>
+    <div class="card"><strong>Completed</strong><br>AirPods Pro · deposit released<br>⭐ Rated 5 stars</div>
+  </div>
+
+  <!-- bottom navigation (dynamic) -->
+  <div id="bottomNav" class="bottom-nav" style="display: none;">
+    <div class="nav-icon" data-nav="home">🏠 Home</div>
+    <div class="nav-icon" data-nav="search">🔍 Search</div>
+    <div class="nav-icon" data-nav="orders">📦 Orders</div>
+    <div class="nav-icon" data-nav="profile">👤 Profile</div>
+  </div>
+</div>
+
+<script>
+  // ------ STATE ------
+  let currentUser = null; // 'buyer' or 'seller'
+  let activeOfferPrice = 450;
+  let activeDeposit = 25;
+  let timerInterval = null;
+  let depositPaid = false;
+  let offerAccepted = false;
+
+  // Helper: switch screens
+  function showScreen(screenId) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    const target = document.getElementById(screenId);
+    if (target) target.classList.add('active');
+    const bottomNav = document.getElementById('bottomNav');
+    if (bottomNav) {
+      const mainScreens = ['homeScreen', 'profileScreen', 'ordersScreen'];
+      if (mainScreens.includes(screenId) || screenId === 'homeScreen' || screenId === 'profileScreen' || screenId === 'ordersScreen') {
+        bottomNav.style.display = 'flex';
+      } else if (screenId === 'searchScreen') { bottomNav.style.display = 'flex'; }
+      else { bottomNav.style.display = 'none'; }
+    }
+    // update active nav style
+    if (bottomNav) {
+      document.querySelectorAll('.nav-icon').forEach(icon => {
+        icon.classList.remove('active');
+        if ((screenId === 'homeScreen' && icon.getAttribute('data-nav') === 'home') ||
+            (screenId === 'ordersScreen' && icon.getAttribute('data-nav') === 'orders') ||
+            (screenId === 'profileScreen' && icon.getAttribute('data-nav') === 'profile') ||
+            (screenId === 'searchScreen' && icon.getAttribute('data-nav') === 'search')) {
+          icon.classList.add('active');
+        }
+      });
+    }
+  }
+
+  // Timer logic
+  function stopTimer() { if (timerInterval) clearInterval(timerInterval); timerInterval = null; }
+  function startDepositTimer(minutes = 60) {
+    stopTimer();
+    let timeLeft = minutes * 60;
+    const timerEl = document.getElementById('timerDisplay');
+    if (!timerEl) return;
+    function updateTimer() {
+      let mins = Math.floor(timeLeft / 60);
+      let secs = timeLeft % 60;
+      timerEl.innerText = `${mins.toString().padStart(2,'0')}:${secs.toString().padStart(2,'0')}`;
+      if (timeLeft <= 0) {
+        stopTimer();
+        alert("⏰ Deposit timer expired. Offer cancelled. Item is available again.");
+        showScreen('homeScreen');
+        offerAccepted = false;
+        depositPaid = false;
+      }
+      timeLeft--;
+    }
+    updateTimer();
+    timerInterval = setInterval(updateTimer, 1000);
+  }
+
+  // Reset deposit flow
+  function resetFlow() { stopTimer(); depositPaid = false; offerAccepted = false; }
+
+  // ----- BUYER JOURNEY -----
+  document.getElementById('startOnboardingBtn')?.addEventListener('click', () => showScreen('onboardingScreen'));
+  document.getElementById('onboardingToAuthBtn')?.addEventListener('click', () => showScreen('authScreen'));
+  document.getElementById('loginAsBuyerBtn')?.addEventListener('click', () => { currentUser = 'buyer'; showScreen('homeScreen'); });
+  document.getElementById('loginAsSellerBtn')?.addEventListener('click', () => { currentUser = 'seller'; showScreen('homeScreen'); });
+  document.getElementById('itemCardIphone')?.addEventListener('click', () => showScreen('itemDetailScreen'));
+  document.getElementById('detailBackHomeBtn')?.addEventListener('click', () => showScreen('homeScreen'));
+  document.getElementById('detailMakeOfferBtn')?.addEventListener('click', () => { if(currentUser !== 'buyer') { alert("Please login as buyer (Alex) to make offer"); showScreen('authScreen'); return; } showScreen('makeOfferScreen'); });
+  
+  // Offer amount update
+  const offerInput = document.getElementById('offerAmountInput');
+  const depositPreviewSpan = document.getElementById('depositPreview');
+  if(offerInput) {
+    offerInput.addEventListener('input', () => {
+      let val = parseInt(offerInput.value) || 0;
+      let deposit = Math.max(5, Math.floor(val * 0.05));
+      if(deposit > 50) deposit = 50;
+      depositPreviewSpan.innerText = `$${deposit}`;
+    });
+  }
+  document.getElementById('submitOfferFinalBtn')?.addEventListener('click', () => {
+    let offerVal = parseInt(document.getElementById('offerAmountInput').value) || 450;
+    let depositVal = Math.max(5, Math.floor(offerVal * 0.05));
+    activeOfferPrice = offerVal;
+    activeDeposit = depositVal;
+    alert(`💰 Offer $${offerVal} sent to seller! Seller will accept or decline.`);
+    showScreen('offerSentScreen');
+    // Simulate seller notification: since seller can login separately, we trigger only if currentUser is seller? Better to show a demo alert
+    setTimeout(() => {
+      if (confirm("🧑‍💼 (DEMO) Simulate seller accepting offer? Press OK to continue as seller acceptance flow.")) {
+        // Show seller accept screen (temporarily switch to seller)
+        document.getElementById('sellerOfferAmount').innerText = `$${offerVal}`;
+        document.getElementById('sellerDepositAmount').innerText = `$${depositVal}`;
+        showScreen('sellerAcceptScreen');
+      }
+    }, 600);
+  });
+  document.getElementById('sentBackHomeBtn')?.addEventListener('click', () => showScreen('homeScreen'));
+
+  // Seller actions
+  document.getElementById('acceptOfferAsSellerBtn')?.addEventListener('click', () => {
+    if (!activeOfferPrice) activeOfferPrice = 450;
+    alert(`Seller accepted $${activeOfferPrice}. Buyer now has 1 hour to pay deposit.`);
+    offerAccepted = true;
+    // go to buyer deposit screen
+    showScreen('depositPaymentScreen');
+    startDepositTimer(60);
+  });
+  document.getElementById('declineOfferSellerBtn')?.addEventListener('click', () => { alert("Offer declined."); showScreen('homeScreen'); resetFlow(); });
+
+  // Deposit payment
+  document.getElementById('confirmDepositBtn')?.addEventListener('click', () => {
+    if (!offerAccepted) { alert("No active accepted offer. Please restart flow."); showScreen('homeScreen'); return; }
+    stopTimer();
+    depositPaid = true;
+    alert(`✅ Deposit $${activeDeposit} paid! Item locked. Seller details revealed.`);
+    showScreen('reservedRevealScreen');
+  });
+
+  document.getElementById('goToChatReservedBtn')?.addEventListener('click', () => showScreen('chatScreen'));
+  document.getElementById('confirmMeetupChatBtn')?.addEventListener('click', () => {
+    alert("Meetup confirmed: Saturday 2PM, City Center Mall. Both parties acknowledged.");
+    showScreen('meetupConfirmScreen');
+  });
+  document.getElementById('successMeetupBtn')?.addEventListener('click', () => {
+    alert("🎉 Transaction completed! Deposit released to seller (or applied to final payment). Thank you for committing.");
+    showScreen('rateUserScreen');
+  });
+  document.getElementById('submitRatingFinalBtn')?.addEventListener('click', () => {
+    alert("⭐ 5 stars given to John. Order complete.");
+    resetFlow();
+    showScreen('homeScreen');
+  });
+  document.getElementById('reportNoShowBtn')?.addEventListener('click', () => {
+    alert("⚠️ Issue reported. Deposit refunded to buyer, seller receives a strike.");
+    showScreen('strikeScreen');
+  });
+  document.getElementById('strikeGotItBtn')?.addEventListener('click', () => {
+    resetFlow();
+    showScreen('homeScreen');
+  });
+  document.getElementById('logoutProfileBtn')?.addEventListener('click', () => { currentUser = null; resetFlow(); showScreen('authScreen'); });
+
+  // Search dummy screen (extra but in MVP we include a simple filter view)
+  const searchScreenDiv = document.createElement('div');
+  searchScreenDiv.id = 'searchScreen';
+  searchScreenDiv.className = 'screen';
+  searchScreenDiv.innerHTML = `<h2>🔍 Search & filter</h2><input type="text" placeholder="iPhone, bike..." value="iPhone"><div class="flex-row"><span class="badge">Electronics</span><span class="badge">Within 5mi</span><span class="badge">Under $600</span></div><div class="card"><div class="item-grid"><div class="item-icon">📱</div><div>iPhone 13 Used · $500</div></div></div><button class="btn btn-outline" id="closeSearchBtn">Back to Home</button>`;
+  document.querySelector('.app-container').appendChild(searchScreenDiv);
+  document.getElementById('closeSearchBtn')?.addEventListener('click', () => showScreen('homeScreen'));
+
+  // Navigation binding
+  const navItems = document.querySelectorAll('.nav-icon');
+  navItems.forEach(nav => {
+    nav.addEventListener('click', (e) => {
+      const dest = nav.getAttribute('data-nav');
+      if (dest === 'home') showScreen('homeScreen');
+      if (dest === 'search') showScreen('searchScreen');
+      if (dest === 'orders') showScreen('ordersScreen');
+      if (dest === 'profile') showScreen('profileScreen');
+    });
+  });
+  // Additional back buttons for consistency
+  document.getElementById('detailBackHomeBtn')?.addEventListener('click', () => showScreen('homeScreen'));
+  
+  // Handle missing seller offer preview update
+  window.updateSellerOffer = () => {
+    if(document.getElementById('sellerOfferAmount')) document.getElementById('sellerOfferAmount').innerText = `$${activeOfferPrice}`;
+    if(document.getElementById('sellerDepositAmount')) document.getElementById('sellerDepositAmount').innerText = `$${activeDeposit}`;
+  };
+  
+  // Ensure bottom nav appears when needed
+  const observer = new MutationObserver(() => {
+    const active = document.querySelector('.screen.active');
+    if (active && (active.id === 'homeScreen' || active.id === 'profileScreen' || active.id === 'ordersScreen' || active.id === 'searchScreen')) {
+      document.getElementById('bottomNav').style.display = 'flex';
+    } else if (active) { document.getElementById('bottomNav').style.display = 'none'; }
+  });
+  observer.observe(document.querySelector('.app-container'), { childList: true, subtree: true, attributes: true });
+  document.getElementById('bottomNav').style.display = 'none';
+  
+  // Extra: offer sent to seller auto populate
+  console.log("Commit MVP ready — deposit commitment system active");
+</script>
+</body>
+</html>
